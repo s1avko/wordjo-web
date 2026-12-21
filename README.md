@@ -8,8 +8,11 @@ Die Website von [wordjo.de](https://wordjo.de): Hilfe und Kontakt, Datenschutzer
 | `/datenschutz/` | Datenschutzerklärung für App und Website, in der App, in App Store Connect und in AdMob verlinkt |
 | `/impressum/` | Impressum nach ECG und MedienG |
 | `/app-ads.txt` | Verkäuferangabe für AdMob, muss auf der Domain liegen, die im App Store als Entwickler-Website steht |
+| `/presse/` | Kurzbeschreibung, Fakten, App-Icon und Screenshots für Berichte über Wordjo |
+| `/vorschau.jpg` | Vorschaubild, wenn jemand einen Link auf wordjo.de teilt (WhatsApp, Messenger, soziale Netzwerke), 1200 × 630 |
+| `/app-store-badge.svg` | Apples Badge „Laden im App Store“, unverändert aus den Marketing-Tools von Apple |
 
-Die Schrift Bricolage Grotesque liegt unter `fonts/` mit ihrer Lizenz (SIL Open Font License). Die Seite lädt nichts von anderen Servern und setzt keine Cookies. Ändert sich an der App etwas, das Daten betrifft (neue Library, neuer Dienst), muss `datenschutz/index.html` mitgehen.
+Die Schrift Bricolage Grotesque liegt unter `fonts/` mit ihrer Lizenz (SIL Open Font License). Die Seite lädt nichts von anderen Servern und setzt keine Cookies, auch das App-Store-Badge liegt deshalb hier. Apple erlaubt das Badge nur unverändert, mindestens 40 px hoch und mit einem Viertel seiner Höhe Abstand zu allem anderen. Ändert sich an der App etwas, das Daten betrifft (neue Library, neuer Dienst), muss `datenschutz/index.html` mitgehen.
 
 ## Einrichtung
 
