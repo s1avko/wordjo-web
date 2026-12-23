@@ -158,6 +158,34 @@ footer a {
   width: auto;
 }
 
+.ranks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranks li {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--muted);
+}
+
+.ranks strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
 .facts {
   display: grid;
   grid-template-columns: 8rem 1fr;
