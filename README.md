@@ -19,6 +19,8 @@ Die Schrift Bricolage Grotesque liegt unter `fonts/` mit ihrer Lizenz (SIL Open 
 
 Der Workflow `rangliste.yml` holt etwa stündlich Apples Top 100 der kostenlosen iPhone-Apps für Österreich, je Kategorie eine Liste. Er schreibt Wordjos Plätze nach `rangliste.json`, wenn sich einer geändert hat, sonst alle sechs Stunden. Die Startseite liest nur diese Datei, Besucher haben also keinen Kontakt zu Apple.
 
+Auf GitHubs Zeitpläne ist kein Verlass, von stündlichen Läufen fallen die meisten aus. Deshalb startet jeder Lauf nach einer Stunde Pause den nächsten. Die Pause ist die Wartezeit der Umgebung `stuendlich` (Settings > Environments, „Wait timer“ 60 Minuten). Fehlt sie, bricht der Workflow ab und nur der Zeitplan bleibt.
+
 - Eine Kategorie, in der Wordjo nicht unter den ersten 100 ist, fehlt in der Anzeige. Ist es keine, bleibt der ganze Abschnitt weg.
 - Fällt Apples Liste aus, schlägt der Workflow fehl und die letzten Plätze bleiben stehen. Nach 24 Stunden blendet die Startseite sie aus.
 - Die Kategorien und ihre Namen kommen aus Wordjos Eintrag im App Store. Ändern sie sich in App Store Connect, zieht die Anzeige von selbst nach.
