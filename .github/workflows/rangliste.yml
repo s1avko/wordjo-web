@@ -14,10 +14,11 @@ on:
       - .github/rangliste/**
       - .github/workflows/rangliste.yml
 
-# Jeder neue Lauf beendet den wartenden, damit nie zwei Ketten nebeneinander laufen.
+# Zeitplan und Push beenden den wartenden Lauf, damit nie zwei Ketten nebeneinander laufen.
+# Der Folgelauf wartet auf das Ende seines Vorgängers, sonst stünde dort immer „cancelled“, auch nach einem Fehler.
 concurrency:
   group: rangliste-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 permissions:
   contents: write
