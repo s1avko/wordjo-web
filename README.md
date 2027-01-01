@@ -10,14 +10,14 @@ Die Website von [wordjo.de](https://wordjo.de): Hilfe und Kontakt, Datenschutzer
 | `/app-ads.txt` | Verkäuferangabe für AdMob, muss auf der Domain liegen, die im App Store als Entwickler-Website steht |
 | `/presse/` | Kurzbeschreibung, Fakten, App-Icon und Screenshots für Berichte über Wordjo |
 | `/vorschau.jpg` | Vorschaubild, wenn jemand einen Link auf wordjo.de teilt (WhatsApp, Messenger, soziale Netzwerke), 1200 × 630 |
-| `/rangliste.json` | Wordjos aktuelle Plätze im App Store Österreich, schreibt der Workflow „Rangliste“ |
+| `/rangliste.json` | Wordjos aktuelle Plätze im App Store Österreich und die Bewertung, schreibt der Workflow „Rangliste“ |
 | `/app-store-badge.svg` | Apples Badge „Laden im App Store“, unverändert aus den Marketing-Tools von Apple |
 
 Die Schrift Bricolage Grotesque liegt unter `fonts/` mit ihrer Lizenz (SIL Open Font License). Die Seite lädt nichts von anderen Servern und setzt keine Cookies, auch das App-Store-Badge liegt deshalb hier. Apple erlaubt das Badge nur unverändert, mindestens 40 px hoch und mit einem Viertel seiner Höhe Abstand zu allem anderen. Ändert sich an der App etwas, das Daten betrifft (neue Library, neuer Dienst), muss `datenschutz/index.html` mitgehen.
 
 ## Rangliste
 
-Der Workflow `rangliste.yml` holt etwa stündlich Apples Top 100 der kostenlosen iPhone-Apps für Österreich, je Kategorie eine Liste. Er schreibt Wordjos Plätze nach `rangliste.json`, wenn sich einer geändert hat, sonst alle sechs Stunden. Die Startseite liest nur diese Datei, Besucher haben also keinen Kontakt zu Apple.
+Der Workflow `rangliste.yml` holt etwa stündlich Apples Top 100 der kostenlosen iPhone-Apps für Österreich, je Kategorie eine Liste. Er schreibt Wordjos Plätze nach `rangliste.json`, wenn sich etwas geändert hat, sonst alle sechs Stunden. Dazu kommen der Sterne-Schnitt und die Zahl der Bewertungen aus Österreich, Deutschland und der Schweiz. Die Startseite zeigt sie nicht an. Die Startseite liest nur diese Datei, Besucher haben also keinen Kontakt zu Apple.
 
 Auf GitHubs Zeitpläne ist kein Verlass, von stündlichen Läufen fallen die meisten aus. Deshalb startet jeder Lauf nach einer Stunde Pause den nächsten. Die Pause ist die Wartezeit der Umgebung `stuendlich` (Settings > Environments, „Wait timer“ 60 Minuten). Fehlt sie, bricht der Workflow ab und nur der Zeitplan bleibt.
 
