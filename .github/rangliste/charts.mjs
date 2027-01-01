@@ -1,5 +1,6 @@
 const APPLE = 'https://itunes.apple.com';
 const STOREFRONT = 'at';
+const RATING_STOREFRONTS = ['at', 'de', 'ch'];
 const APP_ID = '6848922811';
 
 // Apple liefert höchstens 100 Plätze, auch wenn man mehr anfragt.
@@ -18,10 +19,25 @@ export function findRank(chart, appId = APP_ID) {
   return index === -1 ? null : index + 1;
 }
 
-export function needsUpdate(previous, ranks, now) {
+/** Apple zählt die Sterne je Land, deshalb wiegt jedes Land nach seiner Zahl an Bewertungen. */
+export function combineRatings(entries) {
+  const count = entries.reduce((sum, { userRatingCount }) => sum + userRatingCount, 0);
+  if (count === 0) return null;
+  const total = entries.reduce(
+    (sum, { averageUserRating, userRatingCount }) => sum + averageUserRating * userRatingCount,
+    0,
+  );
+  return { stars: Number((total / count).toFixed(2)), count };
+}
+
+export function needsUpdate(previous, { ranks, rating }, now) {
   if (!previous) return true;
   const isDue = now - Date.parse(previous.updatedAt) >= HEARTBEAT_MS;
-  return isDue || JSON.stringify(previous.ranks) !== JSON.stringify(ranks);
+  return (
+    isDue ||
+    JSON.stringify(previous.ranks) !== JSON.stringify(ranks) ||
+    JSON.stringify(previous.rating) !== JSON.stringify(rating)
+  );
 }
 
 async function fetchJson(url) {
@@ -30,8 +46,13 @@ async function fetchJson(url) {
   return response.json();
 }
 
+async function lookUp(storefront) {
+  const { results } = await fetchJson(`${APPLE}/lookup?id=${APP_ID}&country=${storefront}`);
+  return results;
+}
+
 async function fetchCategories() {
-  const { results } = await fetchJson(`${APPLE}/lookup?id=${APP_ID}&country=${STOREFRONT}`);
+  const results = await lookUp(STOREFRONT);
   if (results.length === 0) throw new Error('Wordjo ist im App Store nicht zu finden');
   const [{ genres, genreIds }] = results;
   return genres.map((name, i) => ({ name, id: genreIds[i] }));
@@ -48,4 +69,9 @@ export async function fetchRanks() {
     }),
   );
   return ranks.filter(({ rank }) => rank !== null);
+}
+
+export async function fetchRating() {
+  const entries = await Promise.all(RATING_STOREFRONTS.map(lookUp));
+  return combineRatings(entries.flat());
 }
