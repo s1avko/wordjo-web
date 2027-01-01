@@ -1,4 +1,8 @@
 {
-  "updatedAt": "2026-12-31T20:42:03.525Z",
-  "ranks": []
+  "updatedAt": "2027-01-01T03:08:54.875Z",
+  "ranks": [],
+  "rating": {
+    "stars": 5,
+    "count": 5
+  }
 }
