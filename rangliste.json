@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2027-01-01T09:12:50.894Z",
-  "ranks": [],
+  "updatedAt": "2027-01-01T13:14:18.128Z",
+  "ranks": [
+    {
+      "category": "Quiz- und Denkspiele",
+      "rank": 100
+    }
+  ],
   "rating": {
     "stars": 5,
     "count": 5
