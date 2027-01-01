@@ -1,9 +1,13 @@
 {
-  "updatedAt": "2027-01-01T16:15:38.423Z",
+  "updatedAt": "2027-01-01T19:40:28.296Z",
   "ranks": [
     {
+      "category": "Wortspiele",
+      "rank": 92
+    },
+    {
       "category": "Quiz- und Denkspiele",
-      "rank": 83
+      "rank": 74
     }
   ],
   "rating": {
